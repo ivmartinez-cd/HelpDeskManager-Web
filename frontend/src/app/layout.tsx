@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -9,12 +9,6 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-});
-
-import { Navbar } from "@/components/navbar";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
@@ -45,11 +39,10 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${plusJakartaSans.variable} ${outfit.variable} h-full antialiased`}
+      className={`${outfit.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300">
-        <div className="noise-overlay" />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -63,7 +56,6 @@ export default function RootLayout({
             >
               Saltar al contenido principal
             </a>
-            <Navbar />
             <main id="main-content" className="flex-1 flex flex-col overflow-hidden relative">
               {children}
             </main>

@@ -62,8 +62,10 @@ from services.counters_tools import (
 from services.proyeccion_contadores import ejecutar_proyeccion
 from database import engine, SessionLocal, get_db
 from models import FTPClient, MeterClientConfig
+from routers.agente_cierre import router as agente_cierre_router
 
 models.Base.metadata.create_all(bind=engine)
+app.include_router(agente_cierre_router, prefix="/api/agente-cierre", tags=["agente-cierre"])
 from sqlalchemy.orm import Session
 # Depends already imported at top
 

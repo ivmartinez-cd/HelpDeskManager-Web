@@ -1,4 +1,4 @@
-﻿fastapi
+fastapi
 uvicorn
 python-multipart
 pandas
@@ -15,5 +15,11 @@ openpyxl
 requests-ntlm
 zeep
 lxml
+anthropic
+google-genai
+pymupdf
+pillow
+zxing-cpp
+watchfiles
 
 

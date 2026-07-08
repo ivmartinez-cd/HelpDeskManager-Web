@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
+/* Fuente corporativa: RNS Sanz */
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-Light.otf'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-Normal.otf'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-Medium.otf'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-SemiBold.otf'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-Bold.otf'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-ExtraBold.otf'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'RNS Sanz'; src: url('/fonts/RNSSanz-Black.otf'); font-weight: 900; font-style: normal; font-display: swap; }
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-plus-jakarta);
+  --font-sans: 'RNS Sanz', 'Inter', system-ui, sans-serif;
   --font-display: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
 
@@ -55,6 +64,7 @@
   --animate-slide-from-top: slide-from-top 0.2s ease-out both;
   --animate-pulse-scale: pulse-scale 2s ease-in-out infinite;
   --animate-page-enter: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-zoom-in-95: zoom-in-95 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes fade-in-up {
     from { opacity: 0; transform: translateY(20px); }
@@ -83,6 +93,10 @@
   @keyframes page-enter {
     from { opacity: 0; transform: translateY(5px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes zoom-in-95 {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
   }
 
   @keyframes accordion-down {
@@ -153,24 +167,24 @@
     --radius: 1.5rem;
   }
   .dark {
-    --background: hsl(0 0% 2%);
+    --background: hsl(240 10% 4%);
     --foreground: hsl(0 0% 98%);
-    --card: hsl(0 0% 4%);
+    --card: hsl(240 10% 7%);
     --card-foreground: hsl(0 0% 98%);
-    --popover: hsl(0 0% 2%);
+    --popover: hsl(240 10% 4%);
     --popover-foreground: hsl(0 0% 98%);
     --primary: hsl(0 0% 98%);
     --primary-foreground: hsl(0 0% 2%);
-    --secondary: hsl(0 0% 9%);
+    --secondary: hsl(240 5% 12%);
     --secondary-foreground: hsl(0 0% 98%);
-    --muted: hsl(0 0% 9%);
+    --muted: hsl(240 5% 10%);
     --muted-foreground: hsl(0 0% 63.9%);
     --accent: hsl(24 95% 53%);
     --accent-foreground: hsl(0 0% 98%);
     --destructive: hsl(0 62.8% 30.6%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(0 0% 12%);
-    --input: hsl(0 0% 12%);
+    --border: hsl(240 5% 15%);
+    --input: hsl(240 5% 15%);
     --ring: hsl(24 95% 53%);
     --chart-1: hsl(220 70% 50%);
     --chart-2: hsl(160 60% 45%);
@@ -207,6 +221,19 @@
   }
   .custom-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .thin-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .thin-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 9999px;
   }
 }
 
@@ -257,8 +284,8 @@
   .home-card-grid {
     display: grid;
     width: 100%;
-    max-width: 80rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 90rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(0.875rem, 1.6vw, 2rem);
   }
 
@@ -274,6 +301,13 @@
 
   .home-footer:hover {
     opacity: 1;
+  }
+
+  @media (max-width: 1100px) {
+    .home-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 45rem;
+    }
   }
 
   @media (max-width: 767px) {

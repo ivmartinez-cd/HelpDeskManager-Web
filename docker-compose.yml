@@ -19,8 +19,16 @@ services:
       - SSRS_DOMAIN=${SSRS_DOMAIN:-}
       - SSRS_USER=${SSRS_USER:-}
       - SSRS_PASSWORD=${SSRS_PASSWORD:-}
-    command: uvicorn main:app --host 0.0.0.0 --port 8010 --reload
+      - WEBAGENTES_USER=${WEBAGENTES_USER:-}
+      - WEBAGENTES_PASS=${WEBAGENTES_PASS:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-5}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-pro}
+    command: uvicorn main:app --host 0.0.0.0 --port 8010 --reload --reload-exclude ".venv/*" --reload-exclude "uploads/*" --reload-exclude "outputs/*"
     restart: always
+
+
 
   frontend:
     build: ./frontend

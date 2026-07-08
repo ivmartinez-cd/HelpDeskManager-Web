@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
     appIsrStatus: false,
     buildActivity: false,
   },
+  webpack: (config, { dev }) => {
+    if (dev) {
+      config.watchOptions = {
+        poll: 1000,
+        aggregateTimeout: 300,
+      };
+    }
+    return config;
+  },
   async rewrites() {
     let backendUrl = process.env.BACKEND_URL || 'http://localhost:8010';
     // Corregir errores de tipado comunes como http:/ en lugar de http://
