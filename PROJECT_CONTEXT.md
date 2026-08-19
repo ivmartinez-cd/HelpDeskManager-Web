@@ -34,6 +34,14 @@ Este archivo centraliza el conocimiento sobre la infraestructura, directorios y 
   - `printer-logs-analyzer-backend-1` (Imagen `printer-logs-analyzer-backend:latest`): Expone puerto `8082`.
   - `printer-logs-analyzer-db-1` (Imagen `postgres:17-alpine`): Expone base de datos PostgreSQL local en puerto `5432`.
 
+  > ⚠️ **Nota 2026-08-19**: Printer-Logs-Analyzer (las dos entradas de arriba) fue migrado al
+  > monorepo `HelpDeskManager-Unificacion` como módulo `analisis_log_hp` — migración validada
+  > en vivo y cerrada (ver `docs/INTEGRACION_APPS_PLAN.md` Fase 3 en ese repo). El legacy real
+  > corría dockerizado en la PC de desarrollo (no en esta VM, según confirmó el usuario), y esos
+  > contenedores locales ya se apagaron. Esta entrada de la VM para Printer-Logs-Analyzer no se
+  > pudo verificar en esta sesión — revisar si sigue vigente o es información vieja antes de
+  > confiar en ella.
+
 ---
 
 ## 🗄️ 2. Base de Datos
